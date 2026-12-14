@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff9ec">
+<title>La Golondrina · Abasto del Campo</title>
+<meta name="description" content="Gira el prototipo de mesa, sirve un cuarto de frijol y ve el cambio en el inventario. Prueba virtual sin cobros y video del pago real con CoDi vía pey.">
+<link rel="icon" href="./ave.svg"><link rel="stylesheet" href="./mesa.css">
+</head>
+<body>
+<header><div class="barra">
+<a class="marca" href="./"><img width="56" height="43" src="ave.svg" alt="">Abasto del Campo</a>
+<nav><a href="tienda.html">Tienda y café</a><a href="tienda.html#mapa">Red de abasto</a><a class="pelicula" href="video.html"><span aria-hidden="true">▶</span> Ver video</a></nav>
+</div></header>
+<main>
+<section class="taller" aria-label="Experiencia de mostrador">
+<div class="escena" id="escena">
+ <div class="sello"><span>León, Gto.</span> 01 / Frijol negro</div>
+ <div class="aire" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div class="vista"><img id="still" src="mesa.webp" alt="Modelo con tolva transparente, Arduino, compuerta y jarra sobre una báscula de madera."><canvas id="modelo" aria-label="Vista 3D de la máquina. Arrastra para girar o usa las flechas." tabindex="0"></canvas></div>
+ <div class="girar"><button aria-label="Girar a la izquierda" data-dir="-.45">↶</button><button aria-label="Restaurar vista" id="volver">Centrar</button><button aria-label="Girar a la derecha" data-dir=".45">↷</button></div>
+ <div class="pieModelo"><span id="ayuda">Preparando el modelo 3D…</span>
+ <div class="piezas" aria-label="Acércate a una pieza"><button>Tolva</button><button>Arduino</button><button>Compuerta</button><button>Báscula</button></div>
+ </div>
+</div>
+<article class="historia">
+ <div class="kicker">Nuestro PMV de mesa <b>✦</b> Diseño por construir</div>
+ <h1>La <em>Golondrina</em></h1>
+ <p class="bajada">Un cuarto de frijol, sin hacer otra fila. Este es el primer dispensador que queremos construir en León a partir del diseño de Blueprint.</p>
+ <div class="pedido">
+ <div class="orden"><strong>Frijol negro · 250 g</strong><span>Simulación sin cobro</span></div>
+ <div class="datos"><div><span id="recipiente">Peso en la jarra</span><strong id="peso">0 g</strong></div><div><span>Inventario de tienda</span><strong id="stock">10.00 kg</strong></div></div>
+ <div class="medidor" aria-hidden="true"><div id="barra"></div></div>
+ <div class="instruccion" role="status" aria-live="polite"><b id="paso">1 / 3</b> <span id="mensaje">La compuerta espera la confirmación de pey. Tú puedes simularla aquí.</span></div>
+ <button class="accion" id="accion" disabled>Simular pago CoDi <span>→</span></button>
+ <a id="corte" download="Corte-Golondrina.csv" hidden>Descargar corte de prueba para Calc ↓</a>
+ </div>
+ <a class="ver" href="video.html#prueba"><span aria-hidden="true">▶</span><div>Ver la prueba real de $0.01 MXN<small>CoDi vía pey · Desde el segundo 47</small></div></a>
+ <noscript>Activa JavaScript para usar el modelo o <a href="Abasto-del-Campo.mp4">abre el video</a>.</noscript>
+</article>
+</section>
+<section class="mas">
+ <div><span class="kicker">Del puesto al campo</span><h2>Más allá del primer kilo</h2><p>El video muestra el pago real y el despacho virtual con la interfaz que usamos ese día. Aquí puedes explorar el diseño de la futura máquina y probar otras ideas para la tienda.</p></div>
+ <a href="tienda.html#dispensadores"><img src="assets/mercado.png" loading="lazy" alt=""><span>La tienda a granel ↗</span></a>
+ <a href="tienda.html?vista=cafe#dispensadores"><img src="render/cafe.webp" loading="lazy" alt=""><span>Café desde el auto ↗</span></a>
+ <a href="tienda.html#mapa"><img src="assets/viaje.png" loading="lazy" alt=""><span>Red de abasto ↗</span></a>
+</section>
+</main>
+<footer>Abasto del Campo &nbsp; · &nbsp; Hackatón México 2026 <a href="video.html">Ver el video completo ↗</a></footer>
+<script src="mesa.js" defer></script>
+</body></html>
