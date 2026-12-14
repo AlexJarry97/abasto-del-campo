@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffbf0">
+<meta name="description" content="Prueba de La Golondrina en León, Guanajuato. Sigue la confirmación de CoDi vía pey y comprueba cuándo cambia el inventario virtual.">
+<title>La Golondrina · Evidencia de integración | Abasto del Campo</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--azul:#10365a;--verde:#136455;--rojo:#aa401e;--tinta:#314d5c;--linea:#d4d5c4;--fondo:#fffbf0}
+body{margin:0;background:#f2ebdb;color:var(--azul);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:960px;margin:32px auto;padding:clamp(22px,4.8vw,52px);border-top:6px solid var(--verde);background:var(--fondo);box-shadow:0 6px 26px #42360f0d}
+header,footer,.section-head,.marca,.enlaces{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:19px;border-bottom:1px solid var(--linea)}
+.marca{font:bold 23px/1.05 Georgia,serif;letter-spacing:-.04em;gap:7px}
+.marca svg{width:53px;height:auto}
+p,h1,h2,dl,dd,ol{margin:0}
+.fecha,footer{font-size:14px;color:var(--tinta)}
+.etiqueta{font-size:12px;color:var(--rojo);font-weight:700;text-transform:uppercase;letter-spacing:1.3px}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.043em;font-weight:400;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,54px);margin:8px 0 13px}
+h1 em{color:var(--verde)}
+h2{font-size:clamp(26px,3vw,33px)}
+p{color:var(--tinta);text-wrap:pretty}
+.intro,section{margin-top:26px}
+.intro p{max-width:81ch}
+a{color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+a:hover{color:var(--rojo)}
+a:focus-visible{outline:3px solid var(--rojo);outline-offset:4px}
+.resumen{display:grid;grid-template-columns:repeat(3,1fr);background:#e9f1e6;border-radius:15px;padding:20px 0;margin:22px 0}
+.resumen div{padding:0 24px}
+.resumen div+div{border-left:1px solid #aec8bb}
+dt{font-size:14px;color:var(--verde);font-weight:600}
+dd{font-size:clamp(24px,3.1vw,36px);line-height:1.25;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+dd small{font-size: .54em;letter-spacing:0}
+.section-head a{font-size:15px}
+ol{padding:0;list-style:none;margin-top:12px}
+li{display:grid;grid-template-columns:6.3em 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--linea);color:var(--tinta)}
+li time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--rojo)}
+li strong{color:var(--azul)}
+.balance{padding:17px 20px;border-block:1px solid #d9c7a7;background:#faf0da}
+.balance p{font-size:15px}
+.balance b{display:block;font-size:clamp(21px,3vw,31px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-bottom:5px}
+.practica p{margin-top:9px}
+.enlaces{justify-content:flex-start;gap:12px 22px;margin-top:14px;font-size:15px}
+.boton{display:inline-block;text-decoration:none;padding:10px 17px;border-radius:10px;background:var(--verde);color:#fff}
+.boton:hover{background:var(--azul);color:#fff}
+.limite{border-left:3px solid var(--rojo);padding-left:14px;font-size:15px}
+.limite strong{color:var(--rojo)}
+footer{border-top:1px solid var(--linea);margin-top:23px;padding-top:15px}
+footer a{overflow-wrap:anywhere}
+.papel{display:none}
+@media screen and (max-width:700px){
+ main{margin:0;padding:23px 6%}header{gap:7px}.marca{font-size:21px}.marca svg{width:43px}
+ .resumen{grid-template-columns:1fr;padding:4px 17px}.resumen div{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 0}
+ .resumen div+div{border-left:0;border-top:1px solid #aec8bb}
+ dd{white-space:nowrap}dt{max-width:57%}
+ li{grid-template-columns:1fr;gap:3px;padding:13px 0}
+ .balance{padding:14px 10px}.balance b{font-size:clamp(18px,5.2vw,26px)}
+ .enlaces{align-items:flex-start;flex-direction:column}
+}
+@page{size:A4;margin:13mm 15mm}
+@media print{
+ body,main{background:#fff;margin:0;padding:0;box-shadow:none}body{font-size:11pt;line-height:1.41}
+ main{max-width:none;border-top:0}header{padding:0 0 3mm}.marca{font-size:16pt}.marca svg{width:12mm}
+ .fecha,footer,.etiqueta,dt,.section-head a,.enlaces{font-size:9pt}
+ h1{font-size:28pt;margin:1.5mm 0 2.4mm}h2{font-size:18pt}
+ .intro,section{margin-top:5mm}.resumen{padding:3.5mm 0;margin:4mm 0;border:1px solid #aec8bb}
+ .resumen div{padding:0 4mm}dd{font-size:19pt}
+ ol{margin-top:2mm}li{padding:2mm 0;gap:1.5mm;grid-template-columns:5.6em 1fr}
+ .balance{padding:3mm 4mm}.balance b{font-size:17pt;margin-bottom:1mm}
+ .balance p,.limite{font-size:10pt}
+ .practica p{margin-top:2.5mm}
+ footer{margin-top:4mm;padding-top:2.5mm}
+ .resumen,.balance{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .enlaces{display:none}.papel{display:inline}.pantalla{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="marca">
+ <svg aria-hidden="true" viewBox="0 0 120 87"><path fill="#104480" d="M115 31l-11 4C92 52 82 55 67 56 55 68 38 73 24 74c15-7 23-16 30-23L38 51 1 69 29 45 1 32 44 40 60 37C46 33 39 28 33 24l11 1C35 20 26 12 17 7c39 2 50 10 64 24l7-2q10-12 18 1Z"/><path d="M104 35q-7 13-25 15 10-7 13-12z" fill="#dc6027"/><circle cx="100" cy="30" r="1.7" fill="#fff8e3"/></svg>Abasto del Campo
+ </div>
+ <div class="fecha">León, Guanajuato · <time datetime="2026-12-14">14 de diciembre de 2026</time></div>
+</header>
+<div class="intro">
+ <div class="etiqueta">La Golondrina · Prueba de integración</div>
+ <h1>Un pago, <em>una sola salida.</em></h1>
+ <p>¿Cuándo descuenta el tendero el frijol? Al entregarlo en el frasco. En la sesión grabada, un pago real de prueba con CoDi vía pey habilitó el pesaje virtual. La aplicación volvió a verificar el pago antes de servir.</p>
+</div>
+<dl class="resumen">
+ <div><dt>Un cobro real de prueba</dt><dd>$0.01 <small>MXN</small></dd></div>
+ <div><dt>Una entrega virtual</dt><dd>250 <small>g de frijol</small></dd></div>
+ <div><dt>Ventas comerciales</dt><dd>0 <small>ventas</small></dd></div>
+</dl>
+<section aria-labelledby="registro">
+ <div class="section-head">
+  <h2 id="registro">Del cobro al inventario</h2>
+  <a href="https://alexjarry97.github.io/abasto-del-campo/video.html#prueba">Ver la prueba desde 00:47 ↗</a>
+ </div>
+ <ol>
+  <li><time datetime="PT49.96S">00:49.96</time><div><strong>Solicitud.</strong> La aplicación pide el QR a la API de pey en producción. Mientras espera la confirmación, mantiene bloqueada la entrega.</div></li>
+  <li><time datetime="PT81.52S">01:21.52</time><div><strong>Pago confirmado.</strong> El mostrador consulta a pey y compara la operación con el pedido. Quedan 10 kg en el inventario.</div></li>
+  <li><time datetime="PT89.20S">01:29.20</time><div><strong>Porción lista.</strong> La báscula virtual marca 250 g en la jarra. Las existencias siguen en 10 kg.</div></li>
+  <li><time datetime="PT92.28S">01:32.28</time><div><strong>Segunda comprobación.</strong> La aplicación vuelve a consultar el mismo pago y vierte la porción en el frasco virtual.</div></li>
+  <li><time datetime="PT95.84S">01:35.84</time><div><strong>Entrega registrada.</strong> El corte muestra una sola salida de 250 g. El inventario baja a 9.75 kg.</div></li>
+ </ol>
+ <div class="balance">
+  <b>10,000 g − 250 g = 9,750 g</b>
+  <p>El centavo sirvió para probar la conexión. El ingreso por mercancía fue de $0.00 MXN.</p>
+ </div>
+</section>
+<section class="practica" aria-labelledby="replica">
+ <h2 id="replica">Compruébalo sin pagar</h2>
+ <p>En la <a href="https://alexjarry97.github.io/abasto-del-campo/">demo pública</a>, pulsa «Simular pago CoDi» y luego «Pasar a mi frasco». Descarga el corte para Calc y compara los gramos. La simulación funciona sin cuenta ni conexión bancaria.</p>
+ <p><strong>17 pruebas locales aprobadas.</strong> Con datos simulados comprobamos que un importe incorrecto o dos pagos distintos detienen la entrega. Consultar el mismo pago dos veces conserva una sola salida.</p>
+ <div class="enlaces">
+  <a class="boton" download="Corte-simulado-Golondrina.csv" href="data:text/csv;charset=utf-8,%EF%BB%BFModo%2CProducto%2CInicio_g%2CEntregado_g%2CFinal_g%2CSalidas%2CIngreso_MXN%0D%0ASimulaci%C3%B3n%2CFrijol%20negro%2C10000%2C250%2C9750%2C1%2C0.00%0D%0A">Descargar CSV de ejemplo ↓</a>
+  <a href="https://alexjarry97.github.io/abasto-del-campo/video.html#inventario">Ver la entrega desde 01:32 ↗</a>
+ </div>
+</section>
+<section class="limite" aria-label="Alcance">
+ <p><strong>Alcance de la prueba.</strong> Los datos corresponden a un pedido de prueba. El dispensador físico está por construir. Falta medir en tienda los tiempos de espera, la precisión del pesaje y el uso por clientes.</p>
+</section>
+<footer><span>Hackatón México 2026</span><a href="https://alexjarry97.github.io/abasto-del-campo/">Volver al simulador</a><a href="https://alexjarry97.github.io/abasto-del-campo/presentacion.pdf">Presentación (PDF)</a></footer>
+</main>
+</body>
+</html>
