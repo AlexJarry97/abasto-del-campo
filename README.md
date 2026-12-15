@@ -23,7 +23,7 @@ Este repositorio contiene el **simulador web** del Hackatón México 2026 y la g
 
 El 14 de diciembre de 2026 se solicitó y verificó **$0.01 MXN real** por CoDi vía pey en un entorno separado. La prueba habilitó una entrega virtual. El centavo probó la conexión. El ingreso por venta de producto fue **$0.00 MXN**.
 
-El [comercial](https://alexjarry97.github.io/abasto-del-campo/video.html) abrevia 16 segundos de espera. Los enlaces de esta tabla abren la **grabación original** con la espera completa. La solicitud aparece en 00:49.96 y la salida se registra en 01:35.84.
+El [comercial](https://alexjarry97.github.io/abasto-del-campo/video.html) muestra la prueba desde [00:52](https://alexjarry97.github.io/abasto-del-campo/video.html#prueba) y abrevia 16 segundos de espera. Los enlaces de esta tabla abren la **grabación original** con la espera completa. La solicitud aparece en 00:49.96 y la salida se registra en 01:35.84.
 
 | En la grabación original | Qué observar |
 |---|---|

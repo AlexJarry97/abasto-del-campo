@@ -54,10 +54,10 @@ El circuito privado usó consultas a la API y un libro SQLite de prueba. No se a
 
 | [Original](https://alexjarry97.github.io/abasto-del-campo/prueba-completa.html#prueba) | [Comercial](https://alexjarry97.github.io/abasto-del-campo/video.html#prueba) | Evento | Saldo virtual |
 |---|---|---|---:|
-| 00:49.96 | 00:49.96 | Solicitud del QR | 10,000 g |
-| 01:21.52 | 01:05.52 | Confirmación | 10,000 g |
-| 01:29.20 | 01:13.20 | Jarra con 250 g | 10,000 g |
-| 01:32.28 | 01:16.28 | Revalidación y vertido | 10,000 g |
-| 01:35.84 | 01:19.84 | Salida registrada | 9,750 g |
+| 00:49.96 | 00:54.96 | Solicitud del QR | 10,000 g |
+| 01:21.52 | 01:13.28 | Confirmación | 10,000 g |
+| 01:29.20 | 01:20.96 | Jarra con 250 g | 10,000 g |
+| 01:32.28 | 01:24.04 | Revalidación y vertido | 10,000 g |
+| 01:35.84 | 01:29.60 | Salida registrada | 9,750 g |
 
 La [grabación original](../Abasto-del-Campo.mp4) conserva la espera. El [comercial](../La-Golondrina.mp4) omite 16 segundos y lo señala en pantalla. Ambas ediciones muestran la misma prueba. La animación ilustra una entrega física todavía por validar. El centavo no paga una porción comercial. No se necesita repetir una transferencia para evaluar el código público.

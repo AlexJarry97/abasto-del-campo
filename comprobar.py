@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 VIDEO = "Abasto-del-Campo.mp4"
 DIGEST = "6e50fcefa6df5ccf749e4c1bbf0a1362ed3b5fa374b213946edd36a4fc81a461"
 COMMERCIAL = "La-Golondrina.mp4"
-NEW_DIGEST = "278a643786383d7802ae3d728ebc2d5a5fcc86f5d49703be499d088bcbc43602"
+NEW_DIGEST = "48f4f22b605a00bee28245ce805912e2d718352ff1441041287bb837dc5b4856"
 PAGES = ("index.html", "tienda.html", "video.html", "prueba-completa.html", "evidencia.html", "privacidad.html")
 EXCEPTION = "407f68c414d54f02505a927af8329c7c7386bfa1:tienda.js:generic-api-key:40"
 
@@ -159,12 +159,15 @@ def verify():
     require(row.group(1) in unquote(evidence), "El CSV de evidencia no coincide con la portada")
     print("OK Corte simulado de una salida de 250 g")
 
-    chapter_names = ("inicio", "prueba", "confirmacion", "inventario", "salida", "caldo")
+    commercial_chapters = ("inicio", "lucha", "prueba", "confirmacion", "inventario", "salida", "caldo", "cierre")
+    original_chapters = ("inicio", "prueba", "confirmacion", "inventario", "salida", "caldo")
     cuts = (
-        ("video.html", COMMERCIAL, NEW_DIGEST, ("0", "47", "65.52", "76.28", "79.84", "85.24")),
-        ("prueba-completa.html", VIDEO, DIGEST, ("0", "47", "81.52", "92.28", "95.84", "101.24")),
+        ("video.html", COMMERCIAL, NEW_DIGEST, commercial_chapters,
+         ("0", "40", "52", "73.28", "84.04", "89.60", "95", "107.4")),
+        ("prueba-completa.html", VIDEO, DIGEST, original_chapters,
+         ("0", "47", "81.52", "92.28", "95.84", "101.24")),
     )
-    for name, filename, expected, starts in cuts:
+    for name, filename, expected, chapter_names, starts in cuts:
         player = pages[name]
         require(player.videos == {filename}, f"Revisar el MP4 en {name}")
         require(player.chapters == dict(zip(chapter_names, starts)), f"Revisar los capítulos de {name}")
