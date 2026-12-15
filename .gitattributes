@@ -1,0 +1,8 @@
+# Conservar los dos documentos de la entrega original que usan CRLF.
+index.html whitespace=cr-at-eol
+evidencia.html whitespace=cr-at-eol
+*.mp4 binary
+*.pdf binary
+*.webp binary
+*.jpg binary
+*.png binary

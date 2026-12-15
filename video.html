@@ -1,75 +1,14 @@
 <!doctype html>
 <html lang="es-MX">
 <head>
+<meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fff9ec">
 <meta name="description" content="Doña Lucha pide un cuarto de frijol. Sigue un cobro CoDi real de prueba y una entrega virtual en La Golondrina.">
 <title>La Golondrina en acción · Abasto del Campo</title>
 <link rel="icon" href="data:,">
-<style>
-:root{--ink:#123866;--green:#175e4e;--rust:#ab431d;--paper:#fff9ec;--line:#dcd6c9}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main,nav{width:min(92%,1440px);margin:auto}
-header{border-bottom:1px solid var(--line)}
-nav,.brand,.bottom,.facts,.trial,.back{display:flex;align-items:center}
-nav{min-height:76px;gap:clamp(16px,3vw,48px);font-weight:650;font-size:.91rem}
-.brand{margin-right:auto;font:700 1.4rem/1.1 Georgia,serif;letter-spacing:-.04em;gap:8px}
-.brand svg{width:48px;color:#104480;flex-shrink:0}
-a{color:inherit;text-decoration:none}
-a:hover,summary:hover{color:var(--rust)}
-a:focus-visible,summary:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
-main{padding:clamp(26px,4.7vw,66px) 0 50px}
-.eyebrow{color:var(--green);font-weight:750;text-transform:uppercase;font-size:.74rem;letter-spacing:.16em;margin:0}
-h1{font:normal clamp(2.75rem,5.7vw,5rem)/1.05 Georgia,serif;letter-spacing:-.05em;margin:8px 0 clamp(20px,2.5vw,35px)}
-h1 em{color:var(--rust)}
-.film{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,24vw,346px);gap:clamp(24px,3vw,52px);align-items:start}
-video{display:block;aspect-ratio:16/9;width:100%;background:#0a1a21;object-fit:contain;border-radius:16px;box-shadow:0 12px 26px #361a0814}
-.facts{justify-content:space-between;font-size:.9rem;gap:12px;flex-wrap:wrap;margin-top:16px}
-.facts a{font-weight:650;text-decoration:underline;text-underline-offset:4px}
-h2{margin:0;font:700 1.54rem Georgia,serif;letter-spacing:-.025em}
-.chapters{margin-top:14px;border-top:1px solid var(--line)}
-button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;padding:clamp(13px,1.2vw,20px) 0;font:650 .98rem/1.2 system-ui,sans-serif;text-align:left;cursor:pointer}
-time{font:500 .88rem/1.2 ui-monospace,monospace;letter-spacing:-.03em}
-button::after{content:'';height:0;width:0;border:5px solid transparent;border-left:8px solid currentColor;margin-left:auto}
-button[aria-current=true]{color:var(--rust)}
-button[aria-current=true] time{font-weight:bold}
-button:hover{background:#f6ecda}
-.trial{align-items:flex-start;flex-direction:column;margin:1.4rem 0 0;font-size:.95rem;gap:.3rem}
-.trial strong{color:var(--green);font-size:1.04rem}
-.bottom{margin-top:clamp(24px,3vw,48px);border-block:1px solid var(--line);padding:24px 0;justify-content:space-between;gap:30px}
-.bottom p{margin:0;max-width:68ch}
-.back{justify-content:center;gap:22px;font-weight:650;background:var(--ink);color:#fff;padding:14px 22px;border-radius:30px;white-space:nowrap}
-.back:hover{background:var(--green);color:#fff}
-details{margin:20px 0;max-width:72ch}
-summary{cursor:pointer;font-weight:650}
-@media(min-width:941px) and (max-height:825px){
-nav{min-height:62px}
-main{padding-top:20px}
-h1{font-size:clamp(2.8rem,7vh,3.8rem);margin:4px 0 18px}
-.film{grid-template-columns:minmax(0,1fr) clamp(286px,25vw,360px)}
-button{padding:13px 0}
-}
-@media(max-width:940px){
-.film{grid-template-columns:100%;gap:26px}
-.chapters{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
-.trial{margin:16px 0 0}
-.bottom{flex-direction:column;align-items:flex-start;gap:16px}
-}
-@media(max-width:630px){
-nav{min-height:68px;gap:14px;font-size:.83rem}
-.brand{font-size:1.12rem;gap:4px;max-width:136px}
-.brand svg{width:35px}
-nav .long{display:none}
-h1{font-size:clamp(2rem,8.9vw,3.3rem)}
-video{border-radius:10px}
-.facts{font-size:.8rem;gap:5px}
-.chapters{grid-template-columns:1fr}
-button{padding:15px 0}
-.back{width:100%}
-}
-</style>
+<link rel="stylesheet" href="pelicula.css">
 </head>
 <body>
 <header>
@@ -84,23 +23,28 @@ button{padding:15px 0}
 <h1>La Golondrina <em>en acción</em></h1>
 <div class="film">
 <div>
-<video controls playsinline preload="metadata" poster="./Portada.jpg" src="./Abasto-del-Campo.mp4" aria-label="La Golondrina, del campo al mostrador. Video subtitulado en español."></video>
-<div class="facts"><span>1 min 56 s · Español con subtítulos</span><a href="./Abasto-del-Campo.mp4">Abrir MP4 <span aria-hidden="true">↗</span></a></div>
+<video controls playsinline preload="metadata" poster="./Portada.jpg" src="./La-Golondrina.mp4" aria-label="La Golondrina, del campo al mostrador. Video subtitulado en español."></video>
+<div class="facts"><span>1 min 40 s · Español con subtítulos</span><a href="./La-Golondrina.mp4">Abrir MP4 <span aria-hidden="true">↗</span></a></div>
+<div class="pair">
+<div><strong><a href="prueba-completa.html#prueba">Ver la prueba original desde 00:47</a></strong>El comercial abrevia 16 segundos de espera.</div>
+<div class="links"><a href="prueba-completa.html#confirmacion">01:21 · Pago</a><a href="prueba-completa.html#salida">01:35 · Salida</a></div>
+</div>
 </div>
 <aside aria-label="Capítulos">
 <h2>Del campo al frasco</h2>
 <div class="chapters">
 <button data-name="inicio" data-at="0" aria-current="true"><time datetime="PT0S">00:00</time>La historia completa</button>
 <button data-name="prueba" data-at="47"><time datetime="PT47S">00:47</time>El cobro con CoDi</button>
-<button data-name="confirmacion" data-at="81.52"><time datetime="PT81.52S">01:21</time>Pago confirmado</button>
-<button data-name="inventario" data-at="92.28"><time datetime="PT92.28S">01:32</time>Entrega e inventario</button>
-<button data-name="caldo" data-at="101.24"><time datetime="PT101.24S">01:41</time>¿Y el caldo?</button>
+<button data-name="confirmacion" data-at="65.52"><time datetime="PT65.52S">01:05</time>Pago confirmado</button>
+<button data-name="inventario" data-at="76.28"><time datetime="PT76.28S">01:16</time>De la jarra al frasco</button>
+<button data-name="salida" data-at="79.84"><time datetime="PT79.84S">01:19</time>Una salida de 250 g</button>
+<button data-name="caldo" data-at="85.24"><time datetime="PT85.24S">01:25</time>¿Y el caldo?</button>
 </div>
 <p class="trial"><strong>$0.01 MXN · Pago real de prueba</strong><span>El centavo sirve para probar la conexión con pey. La entrega de 250 g y el inventario son virtuales.</span></p>
 </aside>
 </div>
 <div class="bottom">
-<p>El video muestra la pantalla que usamos durante el cobro. En la demo puedes explorar el dispensador de mesa que planeamos construir en León y practicar sin dinero.</p>
+<p>La captura del cobro se intercala con escenas ilustradas. En la grabación original puedes seguir el proceso completo. En la demo puedes explorar el dispensador de mesa que planeamos construir en León y practicar sin dinero.</p>
 <a class="back" href="./index.html">Probar el dispensador <span aria-hidden="true">→</span></a>
 </div>
 <details>
@@ -110,43 +54,16 @@ button{padding:15px 0}
 <p>En Abasto del Campo, Toño encuentra el frijol de Elena. Pide doce kilos y comparte el costo del flete. Rosa revisa la carga y acepta el viaje. Aquí, el pago con pey se puede simular.</p>
 <p>Y en la tienda, ¿qué pasa cuando pagas con CoDi?</p>
 <p>—Toño, ¿me da un cuarto del de la otra vez?<br>—¡Ah, del de la golondrina!</p>
-<p>Generamos el cobro con la API de pey. <em>Pedido de tienda · Dispensador virtual con 10 kg.</em> Probamos CoDi con un centavo real. El QR y la autorización bancaria quedan en privado.</p>
+<p>Generamos el cobro con la API de pey. Probamos CoDi con un centavo real. <em>El QR se muestra en privado. La tienda consulta a pey.</em></p>
 <p>Diez kilos de frijol son cuarenta cuartos. ¿Cuándo quedan treinta y nueve? ¿Al cobrar o al entregar?</p>
-<p>La tienda consulta a pey. La báscula sigue en cero. El cobro debe coincidir con el pedido y el importe. Todavía quedan los 10 kg.</p>
-<p>La persona autorizó en su banco y el sistema verificó el pago. Mientras la máquina despacha, Toño atiende al que sigue. Ya se pesó. Falta pasarlo al frasco.</p>
-<p>Antes de verter, se volvió a verificar el mismo pago. ¡Ahí está! Al entregar, se descuenta un cuarto. Solo uno.</p>
+<p><em>Espera abreviada · 16 s omitidos. CoDi confirmado · $0.01 MXN de prueba.</em></p>
+<p>Mientras la máquina despacha, Toño atiende al que sigue. <em>250 g en la jarra. Aún quedan 10 kg en tienda. Antes de verter, se verificó el mismo pago.</em></p>
+<p>¡Ahí está! Al entregar, se descuenta un cuarto. Solo uno. <em>Quedan 9.75 kg, equivalentes a 39 cuartos.</em></p>
 <p>—¿Y el caldo, doña Lucha?<br>—¡Se me acabó antes que los frijoles!</p>
 <p>La Golondrina. Que se acorte la fila y dure el trato.</p>
 </details>
+<div class="credit"><span>Música · <i>Un cuarto para el camino</i>, instrumental generado con Gemini.</span><a href="evidencia.html">Ficha de pruebas</a><a href="privacidad.html">Datos de la demo</a></div>
 </main>
-<script>
-const movie=document.querySelector('video');
-const chapters=[...document.querySelectorAll('[data-at]')];
-const highlight=()=>{
-  const current=chapters.filter(el=>Number(el.dataset.at)<=movie.currentTime+0.005).pop()||chapters[0];
-  chapters.forEach(el=>el.setAttribute('aria-current',String(current===el)));
-};
-function seek(el) {
-  if (movie.readyState < 1) {
-    movie.addEventListener('loadedmetadata',()=>{movie.currentTime=Number(el.dataset.at)}, {once:true});
-    movie.preload='auto';
-  } else movie.currentTime=Number(el.dataset.at);
-}
-function fromLink(){
-  const here=chapters.find(el=>el.dataset.name===location.hash.slice(1));
-  if(here)seek(here);
-}
-window.addEventListener('hashchange',fromLink);
-movie.addEventListener('timeupdate',highlight);
-movie.addEventListener('seeked',highlight);
-chapters.forEach(el=>el.addEventListener('click',()=>{
-  seek(el);
-  movie.play().catch(()=>{movie.focus()});
-  const bounds=movie.getBoundingClientRect();
-  if(bounds.top<0||bounds.bottom>innerHeight)movie.scrollIntoView({block:'center'});
-  if(location.protocol!=='file:')history.replaceState(null,'','#'+el.dataset.name);
-}));
-fromLink();
-</script>
+<script src="capitulos.js"></script>
 </body>
 </html>

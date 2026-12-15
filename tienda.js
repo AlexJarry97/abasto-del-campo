@@ -37,11 +37,11 @@ function bowl(id){
  return `<svg viewBox="0 0 70 46" aria-hidden="true"><ellipse cx="35" cy="40" rx="23" ry="3" fill="#ded3b9"/>${g}<path d="M5 23q7 21 30 18 23 2 30-18Z" fill="#f8ecce" stroke="#154885" stroke-width="2"/><path d="M8 26h54M25 41h20" stroke="#154885" stroke-width="3"/><path fill="#c05029" d="M31 33l4-5 4 5-4 5z"/><path fill="#174582" d="M17 29l9 2-1 6zM53 29l-9 2 1 6z"/></svg>`
 }
 $$('i[data-i]').forEach(e=>e.innerHTML=ico(e.dataset.i));
-const KEY='adc.golondrina.folio.v4';
+const SESSION_SLOT='adc.golondrina.folio.v4';
 const sample={id:0,mode:0,value:250,cap:500};
 const blank=()=>({...sample,channel:0,size:1,phase:'select',order:null,log:[],role:0,extra:[],lots:Surtido.lots(),fare:120,lot:0,kg:12,shared:true,deal:null,delivery:null,msg:0});
 let s=blank();
-try{const saved=JSON.parse(sessionStorage.getItem(KEY));if(saved?.log&&saved?.lots&&saved.extra?.every(Surtido.valid))s=saved}catch{}
+try{const saved=JSON.parse(sessionStorage.getItem(SESSION_SLOT));if(saved?.log&&saved?.lots&&saved.extra?.every(Surtido.valid))s=saved}catch{}
 rebuild();
 const families=()=>Surtido.groups.map((label,i)=>({i,label,items:catalog.filter(p=>p.group===i)})).filter(g=>g.items.length);
 function groupButtons(){
@@ -57,8 +57,8 @@ function chooseProduct(id){
 }
 function newProduct(){
  if(!['select','done'].includes(s.phase))return;
- show('Añade otro producto',info('Prueba cualquier artículo por peso o volumen en un mostrador atendido. Queda en esta pestaña, fuera de la red de productores.')+`<form id="createProduct">
- <label class="block">Producto<input id="localName" class="typed" maxlength="26" required placeholder="Por ejemplo, avena"></label>
+ show('Añade otro producto',info('Usa productos y precios ficticios. Quedan en esta pestaña y en el CSV que descargues. Evita datos personales.')+`<form id="createProduct">
+ <label class="block">Producto<input id="localName" class="typed" autocomplete="off" maxlength="26" required placeholder="Por ejemplo, avena"></label>
  <div class="row"><label>Vender por<select id="localUnit"><option value="g">Peso · kg</option><option value="ml">Volumen · L</option></select></label>
  <label>MXN / kg o L<input id="localPrice" type="number" class="typed" value="40" min="1" max="999" required></label></div>
  <label class="block">Cantidad inicial en <span id="localU">gramos</span><input id="localStock" type="number" class="typed" value="5000" min="1" max="1000000" required></label>
@@ -83,7 +83,7 @@ function filterLots(){
  return `<label class="familyfilter">Surtido<select id="lotFamily">${options.map(g=>`<option value="${g.i}" ${group===g.i?'selected':''}>${g.label}</option>`).join('')}</select></label>`
 }
 
-const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+const save=()=>{try{sessionStorage.setItem(SESSION_SLOT,JSON.stringify(s))}catch{}};
 const modal=$('#modal'),inner=$('#inside');
 let timer=0,raf=0;
 function notify(t){clearTimeout(timer);$('#notice').textContent=t;timer=setTimeout(()=>$('#notice').textContent='',3200)}
@@ -494,6 +494,7 @@ function inventory(){
   text('Saldo tras la venta',qty(sales[0].id,sales[0].after))+'</div>':'')+
  `<div class="table"><table><caption>Existencias</caption><thead><tr><th>Producto</th><th>Inicio</th><th>Entró</th><th>Salió</th><th>Queda</th></tr></thead><tbody>${products.map((n,i)=>{const b=balance(i);return `<tr class="${b.entered||b.sold?'changed':''}"><td>${n}</td>${[initial[i],b.entered,b.sold,b.stock].map(v=>'<td>'+qty(i,v)+'</td>').join('')}</tr>`}).join('')}</tbody></table></div>
  <h4 class="block">Movimientos</h4>`+(s.log.map(r=>`<div class="entry">${ic(r.type==='out'?'store':'truck')}<div><b>${r.folio} · ${products[r.id]}</b><small>${r.type==='out'?'Venta entregada · '+(r.method||'CoDi')+(r.diff?' · '+delta(r.id,r.diff)+' de cortesía':''):'Compra con flete · '+r.supplier+' · '+r.ref+(r.diff?' · '+r.diff+' g por aclarar':'')}</small></div><span><b>${money(r.total)}</b>${r.type==='out'?'−':'+'}${qty(r.id,r.amount)}</span></div>`).join('')||info('Aquí verás cada venta entregada y cada costal recibido.'))+
+ info('Este CSV incluye tu catálogo y movimientos de ejemplo. Reiniciar la demo no borra el archivo descargado.')+
  btn('csv',ic('down')+' Descargar corte para Calc')+'<div class="end">'+btn('back','Ir al mostrador','quiet')+btn('supply','Surtir tienda','quiet')+'</div>','inventory','La golondrina · Tienda virtual')
 }
 function download(){
@@ -546,8 +547,19 @@ document.addEventListener('click',e=>{
  if(a==='store')return inventory();
  if(a==='csv')return download();
  if(a==='back'||a==='supply'){modal.close();location.hash=a==='back'?'dispensadores':'red';$(location.hash).scrollIntoView();return}
- if(a==='reset')return show('¿Reiniciar la visita?',info('Se borrarán solo las operaciones ficticias de esta pestaña.')+btn('wipe','Reiniciar demo')+btn('close','Conservar mis pedidos','outline wide'));
- if(a==='wipe'){cancelAnimationFrame(raf);modal.close();s=blank();rebuild();refresh();location.hash='inicio';return}
+ if(a==='reset')return show('¿Reiniciar la visita?',info('Se restablecerán los productos y movimientos de esta pestaña. Tus archivos descargados se conservan.')+btn('wipe','Reiniciar demo')+btn('close','Conservar mis pedidos','outline wide'));
+ if(a==='wipe'){
+  cancelAnimationFrame(raf);modal.close();inner.replaceChildren();
+  try{sessionStorage.removeItem(SESSION_SLOT)}catch{}
+  s=blank();rebuild();refresh();location.hash='inicio';
+  let limpio=false;
+  try{
+   const guardado=sessionStorage.getItem(SESSION_SLOT);
+   limpio=guardado===null||guardado===JSON.stringify(s)
+  }catch{}
+  if(!limpio)show('Revisa los datos del navegador',info('La vista se reinició, pero no pudimos comprobar el borrado en esta pestaña. Los datos anteriores podrían volver al recargar. Si compartes el equipo, borra los datos de este sitio desde tu navegador antes de salir.')+btn('close','Entendido'));
+  return
+ }
  if(a==='startBean'){
   if(canStartSample()){Object.assign(s,sample);renderShop()}
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;

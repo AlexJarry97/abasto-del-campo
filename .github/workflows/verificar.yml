@@ -1,0 +1,41 @@
+name: Verificar La Golondrina
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Obtener código e historial
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Inspeccionar historial sin mostrar valores
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse --is-shallow-repository)" = false
+          tmp="$(mktemp -d)"
+          curl -fsSL --retry 2 -o "$tmp/gitleaks.tgz" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $tmp/gitleaks.tgz" | sha256sum -c -
+          tar -xzf "$tmp/gitleaks.tgz" -C "$tmp" gitleaks
+          "$tmp/gitleaks" git --log-opts="--all" --redact=100 --no-color --no-banner . 2>&1 | tee "$tmp/resultado"
+          if grep -Eq '(^| )ERR( |$)' "$tmp/resultado"; then exit 1; fi
+          expected="$(git rev-list --all --no-merges --count)"
+          scanned="$(awk '/[0-9]+ commits? scanned/ {print $(NF-2)}' "$tmp/resultado" | tail -1)"
+          echo "Commits sin fusiones $expected. Revisados $scanned."
+          [[ "$scanned" =~ ^[1-9][0-9]*$ ]] && (( scanned >= expected )) || exit 1
+      - name: Verificar páginas y documentación
+        run: python3 comprobar.py
+      - name: Probar el simulador
+        run: |
+          for file in *.js; do node --input-type=module --check < "$file"; done
+          node --test tests/folios.test.cjs
