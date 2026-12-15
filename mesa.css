@@ -45,6 +45,27 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 
+#cobro-pey{
+ width:92%;max-width:1380px;margin:0 auto;scroll-margin-top:18px;
+ display:grid;grid-template-columns:2fr 3fr;gap:26px 6%;align-items:center;
+ padding:clamp(26px,3vw,44px) 0 30px;border-top:1px solid var(--borde)
+}
+#cobro-pey h2{font-size:clamp(34px,3.55vw,54px);margin:10px 0 14px;letter-spacing:-.047em;text-wrap:balance}
+#cobro-pey em{color:var(--verde)}
+#cobro-pey a{color:var(--verde);text-decoration:underline;text-underline-offset:4px;font-weight:650}
+#cobro-pey a:hover{color:var(--rojo)}
+#cobro-pey ol{margin:0;padding:0 0 0 2.1em;list-style:decimal-leading-zero;font-size:clamp(16px,1.24vw,18px);color:#324f5d}
+#cobro-pey li{padding-left:.6em;text-wrap:pretty}
+#cobro-pey li+li{margin-top:13px}
+#cobro-pey li::marker{font-weight:700;color:var(--rojo);font-variant-numeric:tabular-nums}
+#cobro-pey strong{color:var(--azul)}
+#cobro-pey .gracias{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--borde);color:#324f5d;text-wrap:pretty}
+#cobro-pey .gracias img{flex-shrink:0}
+@media(max-width:840px){
+ #cobro-pey{grid-template-columns:1fr;max-width:580px;gap:20px}
+ #cobro-pey .gracias{align-items:flex-start;font-size:15px}
+ #cobro-pey li{padding-left:.2em}
+}
 .ensayo{width:92%;max-width:1380px;margin:0 auto 30px;display:grid;grid-template-columns:1fr 1.1fr 1.1fr 1.1fr;gap:18px;background:#f7eacc;border:1px solid var(--borde);align-items:center;border-radius:22px;padding:22px 26px}
 .ensayo h2{font-size:clamp(23px,2.1vw,31px);line-height:1.12;letter-spacing:-.04em;margin-top:6px}
 .ensayo a{color:var(--azul);font-weight:720;text-decoration:none;font-size:1.05rem}

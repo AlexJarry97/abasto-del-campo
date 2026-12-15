@@ -460,7 +460,7 @@ function actDeal(a,v){
  if(a==='accept'&&d?.stage===1){d.stage=2;s.role=0}
  if((a==='canceldeal'||a==='decline')&&d?.stage<3){s.deal=null;s.role=0;if(a==='decline')notify('Rosa rechazó el viaje. No se generaron cargos.')}
  if(a==='webpay'&&d?.stage===2){
- show('Pago al productor',info('Simulación de una compra al productor con pey.')+totals(d)+btn('confirmdeal','Simular pago de '+money(d.cost))+btn('close','Volver al pedido','outline wide'));return}
+ show('Pago al productor',info('Simulación con pey. El productor recibiría el pago de la cosecha directamente en su cuenta. El flete se pagaría aparte al recibir el pedido.')+totals(d)+btn('confirmdeal','Simular pago de '+money(d.cost))+btn('close','Volver al pedido','outline wide'));return}
  if(a==='confirmdeal'&&d?.stage===2){d.stage=3;modal.close()}
  if(a==='receive'&&d?.stage===3){
   const weight=receivedWeight();if(weight===null)return;

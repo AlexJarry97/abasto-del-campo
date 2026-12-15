@@ -91,7 +91,7 @@ footer a{overflow-wrap:anywhere}
 <div class="intro">
  <div class="etiqueta">La Golondrina · Prueba de integración</div>
  <h1>Un pago, <em>una sola salida.</em></h1>
- <p>¿Cuándo descuenta el tendero el frijol? Al entregarlo en el frasco. En la sesión grabada, un pago real de prueba con CoDi vía pey habilitó el pesaje virtual. La aplicación volvió a verificar el pago antes de servir.</p>
+ <p>En esta prueba, el cliente autorizó un centavo en su app bancaria. Con CoDi, <a href="https://pey.mx/legal/terminos-api">el banco transfiere el dinero directamente a la cuenta del comercio</a>. La Golondrina verificó el pago con pey antes del pesaje virtual y descontó el frijol al entregarlo en el frasco.</p>
 </div>
 <dl class="resumen">
  <div><dt>Un cobro real de prueba</dt><dd>$0.01 <small>MXN</small></dd></div>
@@ -106,7 +106,7 @@ footer a{overflow-wrap:anywhere}
  </div>
  <p>Los tiempos corresponden a la grabación original. El <a href="video.html#prueba">comercial</a> muestra la misma operación desde 00:52 y omite 16 segundos de espera.</p>
  <ol>
-  <li><time datetime="PT49.96S">00:49.96</time><div><strong>Solicitud.</strong> La aplicación pide el QR a la API de pey en producción. Mientras espera la confirmación, mantiene bloqueada la entrega.</div></li>
+  <li><time datetime="PT49.96S">00:49.96</time><div><strong>Solicitud.</strong> La tienda genera un QR de cobro CoDi con la API de pey en producción. La entrega queda bloqueada hasta confirmar el pago.</div></li>
   <li><time datetime="PT81.52S">01:21.52</time><div><strong>Pago confirmado.</strong> El mostrador consulta a pey y compara la operación con el pedido. Quedan 10 kg en el inventario.</div></li>
   <li><time datetime="PT89.20S">01:29.20</time><div><strong>Porción lista.</strong> La báscula virtual marca 250 g en la jarra. Las existencias siguen en 10 kg.</div></li>
   <li><time datetime="PT92.28S">01:32.28</time><div><strong>Segunda comprobación.</strong> La aplicación vuelve a consultar el mismo pago y vierte la porción en el frasco virtual.</div></li>
@@ -119,7 +119,7 @@ footer a{overflow-wrap:anywhere}
 </section>
 <section class="practica" aria-labelledby="replica">
  <h2 id="replica">Compruébalo sin pagar</h2>
- <p>En la <a href="https://alexjarry97.github.io/abasto-del-campo/">demo pública</a>, pulsa «Simular pago CoDi» y luego «Pasar a mi frasco». Descarga el corte para Calc y compara los gramos. La simulación funciona sin cuenta ni conexión bancaria.</p>
+ <p>En el <a href="index.html">simulador</a>, pulsa «Simular pago CoDi» y luego «Pasar a mi frasco». Descarga el corte para Calc y compara los gramos. La simulación funciona sin cuenta ni conexión bancaria.</p>
  <p><strong>17 pruebas locales aprobadas.</strong> Con datos simulados comprobamos que un importe incorrecto o dos pagos distintos detienen la entrega. Consultar el mismo pago dos veces conserva una sola salida.</p>
  <div class="enlaces">
   <a class="boton" download="Corte-simulado-Golondrina.csv" href="data:text/csv;charset=utf-8,%EF%BB%BFModo%2CProducto%2CInicio_g%2CEntregado_g%2CFinal_g%2CSalidas%2CIngreso_MXN%0D%0ASimulaci%C3%B3n%2CFrijol%20negro%2C10000%2C250%2C9750%2C1%2C0.00%0D%0A">Descargar CSV de ejemplo ↓</a>
@@ -129,7 +129,7 @@ footer a{overflow-wrap:anywhere}
 <section class="limite" aria-label="Alcance">
  <p><strong>Alcance de la prueba.</strong> Los datos corresponden a un pedido de prueba. El dispensador físico está por construir. Falta medir en tienda los tiempos de espera, la precisión del pesaje y el uso por clientes.</p>
 </section>
-<footer><span>Hackatón México 2026</span><a href="https://alexjarry97.github.io/abasto-del-campo/">Volver al simulador</a><a href="https://alexjarry97.github.io/abasto-del-campo/presentacion.pdf">Presentación (PDF)</a><a href="privacidad.html">Datos de la demo</a></footer>
+<footer><span>Hackatón México 2026</span><a href="index.html">Volver al simulador</a><a href="presentacion.pdf">Presentación (PDF)</a><a href="privacidad.html">Datos de la demo</a></footer>
 </main>
 </body>
 </html>

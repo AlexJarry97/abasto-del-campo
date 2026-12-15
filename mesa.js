@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id);
 const btn=$('accion'),preview=$('still'),help=$('ayuda'),canvas=$('modelo'),piezas=[...document.querySelectorAll('.piezas button')];
+const inicioPago=$('mensaje').textContent;
 const guia=['Arrastra para girar · Elige una pieza para acercarte','La tolva guarda el frijol y lo dirige hacia la salida.','El Arduino recibirá la orden por USB al validar el pago.','Un servo abrirá la compuerta y anticipará el corte del flujo.','La báscula con HX711 medirá el peso sin contar la jarra.'];
 let modelo,estado=0,detalle=0,ocupada=false,limitada=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -60,7 +61,7 @@ btn.onclick=async()=>{
   $('corte').hidden=false;label('Reiniciar demostración')
  }else{
   estado=0;actualizar(0,0);$('recipiente').textContent='Peso en la jarra';$('stock').textContent='10.00 kg';$('corte').hidden=true;
-  mensaje(1,'La compuerta espera la confirmación de pey. Tú puedes simularla aquí.');label('Simular pago CoDi')
+  mensaje(1,inicioPago);label('Simular pago CoDi')
  }
  btn.disabled=false;ocupada=false
 };
