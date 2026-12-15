@@ -38,4 +38,4 @@ jobs:
       - name: Probar el simulador
         run: |
           for file in *.js; do node --input-type=module --check < "$file"; done
-          node --test tests/folios.test.cjs
+          node --test tests/folios.test.cjs tests/rescate.test.cjs

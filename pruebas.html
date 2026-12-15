@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fffaf0">
+<title>La Golondrina · Pruebas de mostrador</title>
+<link rel="icon" href="ave.svg"><link rel="stylesheet" href="pruebas.css">
+<script defer src="folio.js"></script><script defer src="rescate.js"></script><script defer src="registro.js"></script><script defer src="escenarios.js"></script><script defer src="pruebas.js"></script>
+</head>
+<body>
+<header><div class="envoltura"><a class="marca" href="index.html"><img src="ave.svg" width="48" height="38" alt="">Abasto del Campo</a><a href="video.html">Ver el comercial ↗</a></div></header>
+<main class="envoltura">
+<nav aria-label="Tres pruebas del mostrador">
+<a href="#entrega"><i>01</i> <span>La entrega</span></a><a href="#pago"><i>02</i> <span>El centavo</span></a><a href="#fila"><i>03</i> <span>La fila</span></a>
+</nav>
+<noscript>Activa JavaScript para participar en los ensayos. También puedes <a href="prueba-completa.html">ver la prueba original</a>.</noscript>
+<section id="entrega" hidden>
+<p class="ceja">Ensayo interactivo · Sin dinero real</p>
+<h1>¿Y si el frijol <em>se atora?</em></h1>
+<p class="intro">Doña Lucha pide un cuarto. Prueba qué haría Toño ante un atasco o un apagón después del pago.</p>
+<div class="dos">
+<div class="ilustra">
+<div class="sello"><span>Frijol negro · 250 g</span><b id="folio">Práctica</b></div>
+<svg viewBox="0 0 490 285" role="img" aria-label="Frasco de la clienta y peso neto simulado" class="frasco">
+<defs>
+<pattern id="granos" patternUnits="userSpaceOnUse" width="37" height="26">
+<g fill="#382335" stroke="#241526" stroke-width="1.7">
+<ellipse transform="rotate(-28 10 7)" cx="10" cy="7" rx="8.4" ry="5"/>
+<ellipse transform="rotate(36 28 7)" cx="28" cy="7" rx="8" ry="5.4"/>
+<ellipse transform="rotate(20 9 20)" cx="9" cy="20" rx="8.5" ry="5"/>
+<ellipse transform="rotate(-17 27 20)" cx="27" cy="20" rx="8" ry="5"/></g>
+<path stroke="#a98374" stroke-width="2" stroke-linecap="round" d="M6 8l4-2m17-1 4 3M7 19l3 1m14 0 5-1"/></pattern>
+<clipPath id="vidrio"><rect x="87" y="63" width="162" height="175" rx="21"/></clipPath>
+</defs>
+<circle cx="164" cy="140" r="134" fill="#f7d389"/>
+<ellipse cx="169" cy="249" rx="117" ry="13" fill="#bb8137" opacity=".22"/>
+<g stroke="#163958" stroke-width="4" fill="#fffef6"><path d="M107 48V36h122v12q0 8 13 13 14 7 14 24v132q0 28-25 28H104q-24 0-24-25V86q0-17 14-25 13-5 13-13Z"/><rect x="98" y="23" rx="8" width="140" height="17"/></g>
+<g clip-path="url(#vidrio)"><rect id="nivel" x="87" y="238" width="162" height="182" fill="url(#granos)"/></g>
+<path stroke="#b3caba" stroke-width="6" opacity=".65" stroke-linecap="round" d="M100 89v111"/>
+<path d="M224 68h57m-57 88h57M224 238h57" stroke="#163958" stroke-width="2" stroke-dasharray="4 4"/>
+<g font-size="16" font-weight="600" fill="#143955"><text x="294" y="73">250 g · Pedido</text><text x="294" y="243">0 g</text></g>
+<text id="peso" x="294" y="161" font-size="42" font-weight="750" fill="#143955">0 g</text>
+<text x="294" y="184" font-size="17" fill="#143955">En el frasco</text>
+</svg>
+<div id="aviso" class="aviso"></div>
+</div>
+<div class="panel" id="intervencion">
+<div class="indicadores"><div>Pagos<b id="pagos"></b></div><div>Salidas<b id="salidas"></b></div><div>En el libro<b id="stock"></b></div></div>
+<div aria-live="polite" aria-atomic="true"><p class="ceja" id="rol"></p><h2 id="titulo"></h2><p id="mensaje"></p></div>
+<div class="botones" id="acciones"></div><div id="memoria" class="nota"></div>
+</div>
+</div>
+<details id="historia"><summary>Seguir el folio paso a paso</summary><ol id="bitacora"></ol><p>En una incidencia el saldo contable queda congelado hasta conciliar lo entregado. No representa el peso que hay físicamente en la tolva. Esta práctica en una pestaña no controla una máquina ni resuelve una devolución bancaria.</p></details>
+<a class="siguiente" href="#pago">Ver la prueba real de un centavo →</a>
+</section>
+<section id="pago" hidden>
+<p class="ceja">14 de diciembre de 2026 · León, Guanajuato</p>
+<h1>Un centavo, <em>una sola salida.</em></h1>
+<p class="intro"><strong>¿Cuándo se descuentan los 250 g?</strong> El pago real de $0.01 MXN con CoDi vía pey habilitó el pesaje virtual. Al completar la entrega, el inventario pasó de 10 a 9.75 kg.</p>
+<div class="dos prueba">
+<div><video id="toma" src="Abasto-del-Campo.mp4" controls playsinline preload="none" aria-label="Grabación de la prueba de integración, con subtítulos"></video>
+<p class="pie" id="leyenda" aria-live="polite"></p><div class="descargas"><a href="prueba-completa.html#prueba">Ver desde la solicitud ↗</a><button class="texto" id="json">Descargar registro anónimo ↓</button></div></div>
+<div class="panel"><div class="sello"><span>Operación A · Grabación</span><b>1 centavo</b></div><div id="saltos"></div><p class="nota">Pulsa un momento para pausar la toma en ese cuadro. Las marcas permiten leer el resultado de cada paso.</p></div>
+</div>
+<details open><summary>Qué cotejamos y qué queda en privado</summary>
+<p>La bitácora del mostrador y el corte en CSV coinciden en la terminación del pedido. El programa registró cinco consultas en espera, una confirmación, la segunda verificación del mismo pago y una sola salida de 250 g. El inventario virtual pasó de 10 a 9.75 kg. El ingreso por venta fue $0.00.</p>
+<p>«A» identifica esta prueba en la página. El registro es un resumen preparado por el equipo. La confirmación bancaria y el QR permanecen privados. El archivo descargable no es un comprobante emitido por pey.</p>
+<p>El registro marca segundos desde la solicitud en el programa. La grabación tiene su propio reloj y muestra el resultado después de ejecutarlo.</p><div id="reloj"></div>
+<p class="nota">Huella SHA-256 de la grabación original para identificar el archivo</p><code id="huella"></code></details>
+<details><summary>¿Y si el pago queda en duda?</summary>
+<p>En otras 17 pruebas locales, el programa de escritorio recibió respuestas ficticias del proveedor. Estos son algunos de los resultados y los mensajes que proponemos mostrar.</p>
+<ul><li><strong>Pendiente.</strong> «Aún no puedo confirmar tu pago. Espera y evita pagar de nuevo». La salida sigue en cero.</li>
+<li><strong>Se corta la red al crear el cobro.</strong> «Pide ayuda para revisar tu pedido». El programa bloquea otro intento de emisión.</li>
+<li><strong>Vencido sin pago visible.</strong> «Tiempo agotado. Si pagaste, revisemos el pedido». Una confirmación posterior al vencimiento registrado no abre la compuerta virtual. La conciliación queda en manos del comercio.</li>
+<li><strong>Importe distinto o más de una coincidencia.</strong> «Hay una diferencia. Llama a Toño». El programa bloquea la entrega.</li>
+<li><strong>Se repite la misma confirmación.</strong> «El pedido ya se entregó». La salida permanece en 250 g y el saldo en 9.75 kg.</li></ul>
+<p>La ausencia de respuesta no basta para afirmar que el banco rechazó el pago. No probamos un rechazo bancario real ni una devolución automática.</p>
+</details>
+<a class="siguiente" href="#fila">Comparar la atención en tienda →</a>
+</section>
+<section id="fila" hidden>
+<p class="ceja">Modelo de tiempos · Frijol negro · 250 g</p>
+<h1>¿Cuándo se acorta <em>la fila?</em></h1>
+<p class="intro">Si Toño está ocupado, doña Lucha puede empezar sola. Si necesita ayuda, quizá tarde más. Compara cuatro escenarios de un pedido con la estación libre.</p>
+<div id="casos" class="opciones" role="group" aria-label="Escenario de atención"></div>
+<div class="dos tiempos">
+<div class="panel"><div class="leyenda"><span>Con Toño</span><span>Autoservicio</span></div><div id="grafica"></div></div>
+<div class="lectura" aria-live="polite"><p class="ceja">Escenario simulado</p><h2 id="diferencia"></h2><p id="supuestos"></p><p id="riesgo"></p><p id="tope"></p></div>
+</div>
+<p class="nota">El percentil 95 es el tiempo en el que termina el 95% de los pedidos del modelo. Las cifras son hipótesis, pendientes de medir con personas en una tienda.</p>
+<details><summary>Cómo calculamos los tiempos</summary>
+<p>Quienes pueden servirse solos empiezan de inmediato. Quienes necesitan ayuda esperan a Toño antes de comenzar y suman la intervención. Ambos recorridos usan la misma duración base de 49 s en promedio. Solo se cuenta como trabajo activo del tendero el tiempo dedicado a este pedido.</p>
+<p>Se compararon 47,775 combinaciones de duraciones por escenario, con pesos según la frecuencia de ayuda. Los rangos de práctica en segundos son 4–8 para elegir, 12–24 para pagar, 4–8 para colocar el recipiente, 2 de confirmación y 14–20 de servicio. La ayuda dura 20–40 s o 60–120 s en pasos de 3 s según el caso. Se supone que Toño se ocupa de la selección, el recipiente y el servicio en la ruta manual. El cliente lo hace en autoservicio.</p>
+<p>La espera previa y el tiempo activo miden cosas distintas. No se suman los ahorros. Este modelo supone una sola estación desocupada, sin fila propia ni tareas simultáneas del tendero durante el turno manual.</p>
+<p><strong>Si el pago tarda más.</strong> En la prueba del centavo transcurrieron 31.458 s desde solicitar el cobro hasta ver su confirmación. Incluye la intervención de la persona. Si para ambas rutas sustituimos los 20 s medios de pago y confirmación por ese único dato, las medias del escenario ocupado pasan de 79 y 58 s a 90.46 y 69.46 s. La diferencia se mantiene porque sumamos lo mismo a ambos recorridos. Falta medir si en tienda realmente tardan igual.</p>
+<button class="texto" id="csv">Descargar los cuatro escenarios ↓</button></details>
+<details open><summary>Qué sí cronometramos en casa</summary>
+<p>En Chrome comparamos 8 pares de recorridos automáticos. En ambos se confirmó un pago ficticio y se pasó el mismo cuarto de frijol de la jarra al frasco. Alternamos el orden de las dos pruebas. Estas son las medianas de cuatro pares por condición.</p>
+<div id="banco"></div><p>Una tarea ficticia de 3 s bloqueó el inicio en el modo por turno. En el modo paralelo coincidió con la animación. La diferencia muestra el efecto de superponer las tareas programadas. Mide la interfaz ligera y el temporizador. No predice cuánto tarda una persona en pesar ni cuánto ahorra una tienda.</p><button class="texto" id="pares">Descargar los 16 recorridos ↓</button></details>
+<a class="siguiente" href="#entrega">Probar qué pasa si se atora →</a>
+</section>
+<footer><a href="index.html">Volver al mostrador</a><a href="evidencia.html">Ficha de pruebas</a><a href="privacidad.html">Datos de la demo</a></footer>
+</main></body></html>

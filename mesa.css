@@ -10,6 +10,7 @@
 @media(max-width:630px){nav a:not(.pelicula){display:none}.mas{grid-template-columns:1fr}.mas h2{font-size:34px}.mas a{font-size:18px}footer{font-size:12px;flex-wrap:wrap}.pedido{padding:14px}.orden span{font-size:11px;padding:4px 8px}.marca{font-size:19px}.barra{width:94%}.pelicula{font-size:13px}.kicker{font-size:10px}.sello span{display:none}.sello{max-width:64px}.datos strong{font-size:26px}.vista{inset:2% 0 17%}}
 @media(max-width:380px){.piezas button{font-size:11px;padding:7px}.orden{font-size:14px}.pedido{padding:11px}.orden span{padding:3px 5px;font-size:10px}.datos span{font-size:12px}.marca{font-size:17px;gap:3px}.pelicula{padding:7px 10px}.sello{display:none}}
 .bajada a{color:var(--verde);text-decoration:underline;text-decoration-color:#639384;text-underline-offset:3px}
+.integral{display:block;margin:8px 3px 0;color:var(--verde);font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:26px}
 #productores{width:92%;max-width:1380px;margin:0 auto clamp(28px,4vw,60px);display:grid;grid-template-columns:1fr 1.14fr;align-items:center;background:#edf1e2;border-radius:25px;overflow:hidden;scroll-margin-top:18px}
 #productores img{display:block;width:96%;height:auto;margin-left:5%;border-radius:16px}
 #productores div{padding:clamp(25px,3.3vw,52px)}
@@ -42,3 +43,13 @@
 @media(max-width:930px){#materiales-jurado{display:block;max-width:700px}.documentos{margin-top:18px;justify-content:space-between;gap:9px}}
 @media(max-width:600px){#materiales-jurado{max-width:580px;padding:20px 0 13px}.documentos{display:block;margin-top:12px}.documentos a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 1px}.documentos small{margin:0;font-size:12px;text-align:right}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+.ensayo{width:92%;max-width:1380px;margin:0 auto 30px;display:grid;grid-template-columns:1fr 1.1fr 1.1fr 1.1fr;gap:18px;background:#f7eacc;border:1px solid var(--borde);align-items:center;border-radius:22px;padding:22px 26px}
+.ensayo h2{font-size:clamp(23px,2.1vw,31px);line-height:1.12;letter-spacing:-.04em;margin-top:6px}
+.ensayo a{color:var(--azul);font-weight:720;text-decoration:none;font-size:1.05rem}
+.ensayo a span{display:block;font-size:.9rem;color:var(--verde);text-decoration:underline;text-underline-offset:3px;font-weight:550;margin-top:6px}
+.ensayo a:hover,.ensayo a:focus{color:var(--rojo)}
+@media(max-width:1060px){.ensayo{grid-template-columns:1fr 1fr}}
+@media(max-width:840px){.ensayo{max-width:580px}}
+@media(max-width:600px){.ensayo{grid-template-columns:1fr;gap:12px;padding:18px}.ensayo a{border-top:1px solid var(--borde);padding-top:11px}.ensayo a span{margin-top:1px}}

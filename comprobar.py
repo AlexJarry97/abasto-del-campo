@@ -14,7 +14,7 @@ VIDEO = "Abasto-del-Campo.mp4"
 DIGEST = "6e50fcefa6df5ccf749e4c1bbf0a1362ed3b5fa374b213946edd36a4fc81a461"
 COMMERCIAL = "La-Golondrina.mp4"
 NEW_DIGEST = "48f4f22b605a00bee28245ce805912e2d718352ff1441041287bb837dc5b4856"
-PAGES = ("index.html", "tienda.html", "video.html", "prueba-completa.html", "evidencia.html", "privacidad.html")
+PAGES = ("index.html", "tienda.html", "video.html", "prueba-completa.html", "evidencia.html", "privacidad.html", "pruebas.html")
 EXCEPTION = "407f68c414d54f02505a927af8329c7c7386bfa1:tienda.js:generic-api-key:40"
 
 
@@ -104,7 +104,7 @@ def boundaries():
     blocked = {".gitmodules", ".env", ".npmrc", ".netrc", ".gitleaks.toml"}
     public = {".md", ".html", ".css", ".js", ".webp", ".png", ".jpg", ".svg"}
     specific = {".nojekyll", ".gitignore", ".gitleaksignore", ".gitattributes", "vendor/LICENSE",
-                "comprobar.py", "presentacion.pdf", VIDEO, COMMERCIAL, "tests/folios.test.cjs",
+                "comprobar.py", "presentacion.pdf", VIDEO, COMMERCIAL, "tests/folios.test.cjs", "tests/rescate.test.cjs",
                 ".github/workflows/verificar.yml"}
     for item in data.decode("utf-8").split("\x00"):
         if not item:
@@ -136,6 +136,9 @@ def verify():
                 require(fragment in dest.ids or fragment in dest.chapters,
                         f"Enlace de {page.name} sin destino {name}#{fragment}")
 
+    for key in ("entrega","pago","fila"):
+        require(("pruebas.html",key) in pages["index.html"].links, f"Falta acceso a {key}")
+    require(pages["pruebas.html"].videos == {VIDEO}, "Revisar la grabación de los cinco momentos")
     home = pages["index.html"]
     require({"modelo", "accion", "peso", "stock", "corte"} <= home.ids,
             "Falta un control del mostrador")

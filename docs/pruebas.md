@@ -6,14 +6,16 @@ Desde la raíz, con Python 3.10 o superior y Node.js 22 o superior, ejecuta los 
 
 ```sh
 python comprobar.py
-node --test tests/folios.test.cjs
+node --test tests/folios.test.cjs tests/rescate.test.cjs
 ```
 
 | Control | Alcance | Límite |
 |---|---|---|
-| [comprobar.py](../comprobar.py) | Comprueba recursos de seis páginas, enlaces internos, política de referencia, capítulos, huellas de ambos MP4, ejemplo de corte y estructura de los diagramas. Si hay Git, controla archivos rastreados de riesgo y excepciones. | No renderiza Mermaid, no acciona botones y no inspecciona el interior de todos los archivos binarios. |
+| [comprobar.py](../comprobar.py) | Comprueba recursos de siete páginas, enlaces internos, política de referencia, capítulos, huellas de ambos MP4, ejemplo de corte y estructura de los diagramas. Si hay Git, controla archivos rastreados de riesgo y excepciones. | No renderiza Mermaid, no acciona botones y no inspecciona el interior de todos los archivos binarios. |
 | [Folios](../tests/folios.test.cjs) | 18 casos con objetos ficticios. Emisión, cancelación, avisos inválidos, repetidos o ajenos, entrega única, capacidad, disponibilidad, cantidad neta, cortesía y atención asistida. | No acredita concurrencia entre cajas ni conexión a pey. |
 | [Automatización](../.github/workflows/verificar.yml) | En cambios de la rama principal y propuestas de cambio, comprueba archivos, JavaScript y patrones de secretos en el historial obtenido. | Requiere GitHub Actions habilitado. No bloquea una combinación si el repositorio no exige el control. |
+
+Las [ocho pruebas de recuperación](../tests/rescate.test.cjs) cubren atascos, apagones e intentos repetidos con datos sintéticos. [La práctica](../pruebas.html#entrega) simula una pestaña y un pedido. No conecta una báscula física ni demuestra persistencia transaccional. El [registro](../pruebas.html#pago) resume la bitácora del equipo y el CSV de la sesión directa. No es un comprobante firmado por el proveedor. La [comparación](../pruebas.html#fila) distingue hipótesis de atención y mediciones de interfaz.
 
 Las **17 pruebas** que cita la [ficha del jurado](../evidencia.html) pertenecen al verificador privado que usó respuestas ficticias. Es una batería distinta. No están incluidas en los 18 casos ni se pide a quien clona el repositorio que haga otro cobro.
 

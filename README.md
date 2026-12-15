@@ -60,7 +60,7 @@ Requiere Python 3.10 o posterior para servir y verificar los archivos. Para las 
 git clone https://github.com/AlexJarry97/abasto-del-campo.git
 cd abasto-del-campo
 python comprobar.py
-node --test tests/folios.test.cjs
+node --test tests/folios.test.cjs tests/rescate.test.cjs
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
