@@ -1,14 +1,10 @@
-<div align="center">
-
-<img src="ave.svg" alt="" width="90">
+![Tolva de frijol con jarra sobre una báscula](docs/portada.svg)
 
 # Abasto del Campo · La Golondrina
 
 **Un cuarto de frijol, sin hacer otra fila.**
 
 [Probar el mostrador](https://alexjarry97.github.io/abasto-del-campo/) · [Ver el cobro real](https://alexjarry97.github.io/abasto-del-campo/video.html#prueba) · [Revisar la evidencia](https://alexjarry97.github.io/abasto-del-campo/evidencia.html) · [Presentación](presentacion.pdf)
-
-</div>
 
 Doña Lucha pide 250 g de frijol. Mientras se llena la jarra, Toño puede atender a otra persona. **¿Cuándo pasan de 40 a 39 los cuartos que le quedan a la tienda?** Cuando el frijol llega al frasco. Si llega dos veces el mismo aviso de pago, la tienda debe registrar una sola salida.
 
@@ -32,6 +28,10 @@ El [comercial](https://alexjarry97.github.io/abasto-del-campo/video.html) muestr
 | [01:32 · Entrega](https://alexjarry97.github.io/abasto-del-campo/prueba-completa.html#inventario) | Se comprueba el mismo pago antes de servir. El corte pasa de 10,000 a 9,750 g. |
 
 La web simula los cobros. El verificador real, sus credenciales y el registro privado quedan fuera de este repositorio. **El equipo físico está por construir.** Faltan mediciones en comercios para cuantificar la espera, la precisión y el beneficio para las familias productoras.
+
+## Del simulador a la mesa de pruebas
+
+Para construir el primer equipo, empieza por la [guía del dispensador](docs/dispensador.md). Separa la orden de pesaje de la entrega al cliente. Incluye el recorrido de los granos, las señales entre componentes y una hoja de pruebas para cuando tengamos el equipo.
 
 ## Entra por el código
 
@@ -57,7 +57,7 @@ flowchart TB
 Requiere Python 3.10 o posterior para servir y verificar los archivos. Para las pruebas de folios usa Node.js 22 o posterior. La interfaz ya trae sus recursos y [Three.js](vendor/LICENSE). No requiere instalar paquetes ni configurar claves.
 
 ```sh
-git clone https://github.com/AlexJarry97/abasto-del-campo.git
+git clone --branch continuidad https://github.com/AlexJarry97/abasto-del-campo.git
 cd abasto-del-campo
 python comprobar.py
 node --test tests/folios.test.cjs tests/rescate.test.cjs
@@ -77,3 +77,9 @@ Abre [127.0.0.1:8000](http://127.0.0.1:8000/). En Windows puedes sustituir `pyth
 Son ejemplos para conversar sobre una compra más justa. Los perfiles, recorridos, importes y acuerdos son simulados. La integración comercial de pey para abasto, NFC, notificaciones y el equipo para cada producto requieren validación propia.
 
 Proyecto independiente. Las marcas identifican tecnologías de la prueba. La licencia de Three.js corresponde a esa biblioteca.
+
+## Trabajar en esta rama
+
+[Arquitectura](docs/arquitectura.md) · [Próximos pasos](docs/plan.md) · [Versión del hackatón](https://github.com/AlexJarry97/abasto-del-campo/tree/f5ef930db58c3af51a02e919e0ad54d24540d4a4)
+
+La documentación y el trabajo posterior viven en `continuidad`. Para aportar una mejora, crea una rama desde aquí y dirige la propuesta de cambio a `continuidad`. Incluye un ejemplo reproducible con datos ficticios, el resultado esperado y cómo comprobarlo sin hacer un pago.
